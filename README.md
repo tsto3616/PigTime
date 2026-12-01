@@ -14,11 +14,13 @@ Oomen et al., 2025 performed sequencing for the 5' and internal mRNA of genes as
 A minimum of 11 samples were determined by Oomen et al. (2025) to have passed the quality control (QC). Only these 11-12 samples per embryonic stage were used for the experiments detailed within this GitHub repository. Further detail can be found below in "Data Source"
 
 ### Data Source:
-All data can be found within :https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225056 
+All data can be found within: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225056 
 
 The only file retrieved for this study belongs to the GSE225056_Pig_count_5prime.txt.gz file.
 
 The file had been subject to QC by Oomen et al., (2025) and hence no subsequent gene filtering was conducted within this re-analysis. 
+
+A custom .csv file was constructed to accompany the .txt file obtained from GEO Datasets. The .csv file is called "metadata_labels.csv" and contains all needed metadata that was otherwise scattered throughout variou spreadsheets and GEO metadata. 
 
 ## Workflow:
 ### Differentially Expressed Genes:

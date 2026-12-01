@@ -1,0 +1,63 @@
+#### this is for the whole deseq analysis but with pairwise being done after the initial global one
+#### see DEG_prep.py for more detail
+Replicates per stage:
+Tissue
+Zygote       12
+Four-cell    12
+Day-2        12
+Morula       12
+Oocyte       11
+Two-cell     11
+Day-3        11
+Name: count, dtype: int64
+
+Median dispersion (phi): 0.5130 # apparently means moderately high
+
+75th percentile dispersion: 12.4374 # likewise but means rapid shift from 0 to many reads
+
+Median baseMean expression: 1.9  # relates to how mnay base reads are available to that gene
+Median baseMean with zeroes: 1.9 # although low it also means that i should use higher threshold
+# for power analysis given that it is heavily dominated by certain genes eg the 75% phi reading
+
+#### this is for pipeline performance too
+pipeline_status
+Tested - Not Significant                        8531 # insign
+Significant (padj < 0.05)                       7484 # sign 
+Filtered by independent filtering (low mean)    7116 # significant but low read counts
+Unexpressed (all zeros)                         3617 # absent from ALL samples
+
+#######
+am thinking of doing the analysis on Over-Representation Analysis (ORA) for declaring if there is
+a background cell triver rather than purely powerful genes? Volcano plot for tradition, but also
+graphical temporal statistics etc.I think I was a manhattan styly plot where the time is considered
+eg 7 colours for each lifestage with the read coverage for that particular gene? identify sequencing 
+bias or chromosomal bias?
+
+####### 
+Make sure to revisit Global_loss_audit_vs_kept.csv! keeps cool info
+
+############
+# files:
+# Global_loss_audit_vs_kept.csv = tracing success rate 
+# metadata_labels.csv = metadata for everything needed
+# pydeseq2_anotated_full_4R.csv = all gene and TE data avaliable as a gene/TE data not samples
+but useful for quick significant vs not lookup
+# Sequential_DEGs_Trajectories_Summary.csv = Summary of both genes and TE and samples for 
+the 2 main stats (TE/genes are rows)
+# Sequential_DEGs_log2Norm_by_Sample.csv = Genetic information normalised with columns being the 
+TE/gene and the sample data in rows.
+# Sequential_DEGs_Stage_Means.csv = samples as rows and used for the comparison of 
+the Stages of development
+
+##################
+# Computational Workflow files
+# DEG_prep.py = the python work to establish the useable data!
+
+# DEG_vis.R = FOR LATER = graphics (maybe)
+
+
+####################
+# R workflow for DEG_traj.R
+So extrated the empty genes (NaN riddled), since this is trajectory I am thinking 
+of just the significant ones and maybe second plot with all that dont have NaN to present
+a better picture. 
